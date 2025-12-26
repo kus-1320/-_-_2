@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+   <div class="container">
+    <!-- 1. Страница авторизации -->
+    <div id="loginView" class="view active">
+        <h2>Вход в систему</h2>
+        <input type="text" id="loginLog" placeholder="Логин">
+        <input type="password" id="passLog" placeholder="Пароль">
+        <button onclick="login()">Войти</button>
+        <button class="secondary" onclick="showView('regView')">Нет аккаунта? Регистрация</button>
+    </div>
+
+    <!-- 2. Страница регистрации -->
+    <div id="regView" class="view">
+        <h2>Регистрация</h2>
+        <input type="text" id="regFio" placeholder="ФИО">
+        <input type="text" id="regPhone" placeholder="Телефон">
+        <input type="email" id="regEmail" placeholder="Email">
+        <input type="text" id="regLog" placeholder="Логин">
+        <input type="password" id="regPass" placeholder="Пароль">
+        <button onclick="register()">Зарегистрироваться</button>
+        <button class="secondary" onclick="showView('loginView')">Назад ко входу</button>
+    </div>
+
+    <!-- 3. Страница заявлений -->
+    <div id="lkView" class="view">
+        <h2 id="welcomeText">Мои заявления</h2>
+        <button class="secondary" onclick="showView('formView')">Оставить новое заявление</button>
+        <div id="statementsList"></div>
+        <button class="logout" onclick="logout()">Выйти</button>
+    </div>
+
+    <!-- 4. Страница формирования заявления -->
+    <div id="formView" class="view">
+        <h2>Новое заявление</h2>
+        <input type="text" id="carNum" placeholder="Гос. номер автомобиля">
+        <textarea id="violationDesc" placeholder="Описание нарушения"></textarea>
+        <button onclick="createStatement()">Отправить</button>
+        <button class="secondary" onclick="showView('lkView')">Отмена</button>
+    </div>
+</div>
+</body>
+</html>
